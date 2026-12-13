@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THAI-SYNC — Track 1 Prototype v3 (เชียงใหม่)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cg transform='translate(-23.3 -23.3) scale(1.182)'%3E%3Cpath fill='%23114C81' d='M 58 24 H 215 A 17 17 0 0 1 215 58 H 74 A 16 16 0 0 0 58 74 V 124 A 16 16 0 0 0 74 140 H 157 A 17 17 0 0 1 157 174 H 58 A 34 34 0 0 1 24 140 V 58 A 34 34 0 0 1 58 24 Z'/%3E%3Cpath fill='%235C9BE6' d='M 198 232 H 41 A 17 17 0 0 1 41 198 H 182 A 16 16 0 0 0 198 182 V 132 A 16 16 0 0 0 182 116 H 99 A 17 17 0 0 1 99 82 H 198 A 34 34 0 0 1 232 116 V 198 A 34 34 0 0 1 198 232 Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cobalt:#114C81;
+  --sky:#5C9BE6;
+  --cyan:#5CE1E6;
+  --charcoal:#1F1F1F;
+  --bg:#F4F7FB;
+  --card:#FFFFFF;
+  --soft:#EAF1F9;
+  --mute:#5B6777;
+  --line:#DCE5F0;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--charcoal);
+  font-family:'Inter','Noto Sans Thai',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 24px;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(8px);
+  z-index:10;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.brand svg{
+  height:34px;
+  width:auto;
+  display:block;
+}
+.badge{
+  font-size:11.5px;
+  padding:4px 10px;
+  border-radius:999px;
+  background:var(--soft);
+  color:var(--cobalt);
+  font-weight:600;
+  border:1px solid #D3E2F4;
+}
+.switch{
+  display:flex;
+  background:var(--soft);
+  border-radius:999px;
+  padding:4px;
+  border:1px solid var(--line);
+}
+.switch button{
+  border:0;
+  background:none;
+  padding:8px 16px;
+  border-radius:999px;
+  font:inherit;
+  font-size:13.5px;
+  font-weight:600;
+  cursor:pointer;
+  color:var(--mute);
+  transition:.18s ease;
+}
+.switch button.on.ent{background:var(--cobalt);color:#fff;box-shadow:0 2px 8px rgba(17,76,129,.22)}
+.switch button.on.sme{background:var(--sky);color:#fff;box-shadow:0 2px 8px rgba(92,155,230,.28)}
+main{max-width:1120px;margin:0 auto;padding:20px 24px 36px}
+.view{display:none}.view.show{display:block}
+.ctx-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  background:linear-gradient(135deg,#114C81 0%,#185E9C 100%);
+  color:#fff;
+  border-radius:16px;
+  padding:14px 18px;
+  margin-bottom:16px;
+  box-shadow:0 8px 24px rgba(17,76,129,.12);
+}
+.ctx-title{font-weight:700;font-size:15.5px}
+.ctx-sub{font-size:12.5px;color:#DCEBFF;margin-top:2px}
+.ctx-pill{
+  font-size:11.5px;
+  font-weight:600;
+  padding:5px 11px;
+  border-radius:999px;
+  background:rgba(92,225,230,.16);
+  border:1px solid rgba(92,225,230,.55);
+  color:#E9FDFF;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:18px;
+  margin-bottom:14px;
+  box-shadow:0 4px 14px rgba(17,76,129,.04);
+}
+h2{margin:0 0 6px;font-size:16.5px;color:var(--cobalt)}
+h3{margin:0 0 6px;font-size:15px;color:var(--charcoal)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.grid .card{margin-bottom:0}
+.big{font-size:26px;font-weight:700;color:var(--cobalt);margin:4px 0}
+.sub{font-size:12.5px;color:var(--mute);line-height:1.45}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{
+  display:inline-block;
+  font-size:11px;
+  padding:3px 9px;
+  border-radius:999px;
+  background:var(--soft);
+  color:var(--cobalt);
+  font-weight:700;
+}
+.tag.sky{background:#EBF4FD;color:#276BB8}
+.tag.cyan{background:#E7FBFC;color:#0D6E73}
+.tag.mute{background:#F1F4F8;color:var(--mute)}
+.btn{
+  border:0;
+  border-radius:10px;
+  padding:9px 15px;
+  font:inherit;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  color:#fff;
+  background:var(--cobalt);
+  transition:.15s ease;
+}
+.btn:hover:not(:disabled){filter:brightness(1.08)}
+.btn.sky{background:var(--sky)}
+.btn.outbtn{background:#fff;color:var(--cobalt);border:1.5px solid var(--cobalt)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+.seg button{
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--charcoal);
+  border-radius:10px;
+  padding:7px 12px;
+  font:inherit;
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+}
+.seg button.active{
+  background:var(--cobalt);
+  color:#fff;
+  border-color:var(--cobalt);
+}
+.kpi-strip{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:10px;
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px 12px;
+}
+.kpi-strip .lbl{font-size:11.5px;color:var(--mute)}
+.kpi-strip .val{font-size:15px;font-weight:700;color:var(--cobalt);margin-top:2px}
+input[type=range]{width:100%;accent-color:var(--cobalt)}
+select{
+  width:100%;
+  padding:9px 10px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  font:inherit;
+  font-size:13px;
+  background:#fff;
+  color:var(--charcoal);
+}
+.bar{height:9px;border-radius:6px;background:var(--soft);overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--cobalt),var(--sky))}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--mute);font-weight:600;background:#F9FBFD}
+.score{
+  font-weight:700;
+  padding:3px 10px;
+  border-radius:999px;
+  color:#fff;
+  background:var(--cobalt);
+  font-size:12px;
+}
+.score.sky{background:var(--sky)}
+.out{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:10px 12px;
+  font-size:12.5px;
+  margin-top:10px;
+  white-space:pre-line;
+  line-height:1.5;
+}
+.out.ok{
+  background:#ECF9FA;
+  border-color:#BCEBEE;
+  color:#0F4C52;
+}
+.consent{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:10px 12px;
+  margin-top:8px;
+  font-size:12.5px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.sme-wrap{
+  max-width:440px;
+  margin:0 auto;
+  border:9px solid var(--charcoal);
+  border-radius:36px;
+  padding:16px;
+  background:var(--bg);
+  box-shadow:0 16px 40px rgba(31,31,31,.16);
+}
+.sme-top{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:12px 14px;
+}
+details summary{
+  cursor:pointer;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--cobalt);
+  list-style:none;
+}
+details summary::-webkit-details-marker{display:none}
+.note{
+  font-size:12px;
+  color:var(--mute);
+  text-align:center;
+  margin-top:18px;
+}
+@media(max-width:780px){
+  .grid,.kpi-strip{grid-template-columns:1fr}
+  header{padding:12px 14px}
+  main{padding:14px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 816 256" role="img" aria-label="THAI-SYNC official logo">
+      <g transform="translate(24 38.4) scale(0.7)">
+        <path fill="#114C81" d="M 58 24 H 215 A 17 17 0 0 1 215 58 H 74 A 16 16 0 0 0 58 74 V 124 A 16 16 0 0 0 74 140 H 157 A 17 17 0 0 1 157 174 H 58 A 34 34 0 0 1 24 140 V 58 A 34 34 0 0 1 58 24 Z"/>
+        <path fill="#5C9BE6" d="M 198 232 H 41 A 17 17 0 0 1 41 198 H 182 A 16 16 0 0 0 198 182 V 132 A 16 16 0 0 0 182 116 H 99 A 17 17 0 0 1 99 82 H 198 A 34 34 0 0 1 232 116 V 198 A 34 34 0 0 1 198 232 Z"/>
+      </g>
+      <g fill="#1F1F1F">
+        <path d="M 236 86 H 292 V 100 H 271.5 V 170 H 256.5 V 100 H 236 Z"/>
+        <path d="M 299 86 H 314 V 121 H 342 V 86 H 357 V 170 H 342 V 135 H 314 V 170 H 299 Z"/>
+        <path fill-rule="evenodd" d="M 387.51 86 H 404.51 L 427.02 170 H 411.22 L 406.66 153 H 385.36 L 380.8 170 H 365 Z M 396.01 113.24 L 388.84 140 H 403.18 Z"/>
+        <path d="M 438.02 86 H 453.02 V 170 H 438.02 Z"/>
+        <path d="M 467.02 121.5 H 493.02 V 134.5 H 467.02 Z"/>
+        <path d="M 532.02 85 H 560.02 V 99 H 532.02 A 11 11 0 0 0 532.02 121 H 538.02 A 25 25 0 0 1 538.02 171 H 510.02 V 157 H 538.02 A 11 11 0 0 0 538.02 135 H 532.02 A 25 25 0 0 1 532.02 85 Z"/>
+        <path d="M 569.02 86 H 586.34 L 601.92 112.99 L 617.5 86 H 634.82 L 609.42 130 V 170 H 594.42 V 130 Z"/>
+        <path d="M 641.82 86 H 657.99 L 689.82 141.14 V 86 H 703.82 V 170 H 687.66 L 655.82 114.86 V 170 H 641.82 Z"/>
+        <path d="M 775.82 115 H 761.82 A 16 16 0 0 0 729.82 115 V 141 A 16 16 0 0 0 761.82 141 H 775.82 A 30 30 0 0 1 715.82 141 V 115 A 30 30 0 0 1 775.82 115 Z"/>
+      </g>
+    </svg>
+    <span class="badge">CMU Academy of AI · Track 1 Prototype (เชียงใหม่ · ข้อมูลจำลอง)</span>
+  </div>
+  <div class="switch">
+    <button class="ent on" id="bEnt">🏨 โรงแรมอิสระ 3–4 ดาว (เชียงใหม่)</button>
+    <button class="sme" id="bSme">🌿 วิสาหกิจอาหารเชียงใหม่ (ใช้ฟรี)</button>
+  </div>
+</header>
+
+<main>
+<!-- HOTEL VIEW (DEFAULT ACTIVE: PAYING B2B SAAS BUYER) -->
+<section class="view show" id="vEnt">
+  <div class="ctx-bar">
+    <div>
+      <div class="ctx-title">Lanna Heritage Boutique Hotel · เชียงใหม่ (95 ห้อง · บุฟเฟต์เช้า &amp; ห้องประชุม)</div>
+      <div class="ctx-sub">หมวด Pilot ตัวอย่าง: ขนมคอฟฟี่เบรก &amp; ผลไม้แปรรูปท้องถิ่น (เคาะ 1 หมวดจริงหลัง Discovery 5+5 ราย)</div>
+    </div>
+    <span class="ctx-pill">Zero-Integration · นำเข้า Excel/CSV</span>
+  </div>
+
+  <!-- 3 Phase 1 KPI Cards -->
+  <div class="grid">
+    <div class="card">
+      <div class="sub">ความแม่นการพยากรณ์ (MAPE)</div>
+      <div class="big" id="kpiMape">11.4%</div>
+      <div class="sub">เป้า Pilot &lt;15% · เทียบวิธีสั่งมือ LINE/Excel</div>
+    </div>
+    <div class="card">
+      <div class="sub">ประหยัดต้นทุน F&amp;B (ประมาณการ/เดือน)</div>
+      <div class="big" id="kpiSave">฿18,400</div>
+      <div class="sub">ลดสั่งเผื่อ &amp; ขยะอาหาร · คุ้มกว่าค่า SaaS ฿8,000/ด.</div>
+    </div>
+    <div class="card">
+      <div class="sub">วิสาหกิจเชียงใหม่ (1 หมวด)</div>
+      <div class="big">5 ราย</div>
+      <div class="sub">คัดจากฐานระดับดี 720 กลุ่ม · ออกใบเสร็จ/ภาษีได้</div>
+    </div>
+  </div>
+
+  <!-- Card 1: AI Demand Forecast + Smart Draft PO -->
+  <div class="card">
+    <div class="row" style="flex-wrap:wrap">
+      <div>
+        <h2>📈 Phase 1 Core · AI Demand Forecast &amp; Smart Draft PO</h2>
+        <div class="sub">โมเดล Holt-Winters จาก Occupancy + ตารางงานจัดเลี้ยง (BEO) + เทศกาล · เส้นน้ำเงินเข้ม = พยากรณ์ AI · เส้นประ = ค่าสั่งมือปีก่อน</div>
+      </div>
+      <button class="btn" id="approvePo">ยืนยันส่ง Draft PO ล่วงหน้า 7–14 วัน (Human-in-the-loop)</button>
+    </div>
+
+    <div class="seg" id="scenGroup">
+      <button type="button" data-scen="normal">สัปดาห์ปกติ: Occ 68%</button>
+      <button type="button" data-scen="high" class="active">ไฮซีซัน + ประชุมสัมมนา: Occ 88% · BEO 2 งาน</button>
+      <button type="button" data-scen="fest">วันหยุดยาว/เทศกาล: Occ 94% · BEO 3 งาน</button>
+    </div>
+
+    <div class="kpi-strip">
+      <div><div class="lbl">ยอดวัตถุดิบที่ AI แนะนำ (Draft PO)</div><div class="val" id="poQty">180 กก. / รอบ 14 วัน</div></div>
+      <div><div class="lbl">มูลค่า Draft PO</div><div class="val" id="poVal">฿43,200</div></div>
+      <div><div class="lbl">ลดการสั่งเผื่อเทียบวิธีเดิม</div><div class="val" id="poSave">ประหยัด ~฿18,400 / เดือน</div></div>
+    </div>
+
+    <svg id="chart" viewBox="0 0 720 210" style="width:100%;margin-top:10px"></svg>
+    <div class="out ok" id="poStatus" style="display:none"></div>
+  </div>
+
+  <!-- Card 2: Over-Order & Waste Tracker -->
+  <div class="card">
+    <div class="row" style="flex-wrap:wrap">
+      <div>
+        <h2>🍽️ Over-Order &amp; Waste Tracker (ป้อนกลับปรับโมเดล)</h2>
+        <div class="sub">บันทึกของเหลือปลายวันจากบุฟเฟต์เช้า/คอฟฟี่เบรก เพื่อปรับความแม่นของ AI และคำนวณบาทที่ประหยัดได้จริง</div>
+      </div>
+      <span class="tag cyan">Closed-Loop Learning</span>
+    </div>
+    <div style="margin-top:12px">
+      <div class="row">
+        <span style="font-size:13px;font-weight:600">ของเหลือปลายวันวันนี้ (กก.) เทียบค่าเฉลี่ยเดิม 14.0 กก./วัน</span>
+        <b id="wasteVal" style="color:var(--cobalt)">6.5 กก. (-54%)</b>
+      </div>
+      <input type="range" id="wasteSlider" min="1" max="15" step="0.5" value="6.5" style="margin:8px 0">
+      <div class="row" style="flex-wrap:wrap">
+        <span class="sub" id="wastePreview">ประหยัดต้นทุนวัตถุดิบเพิ่ม ~฿1,800/วัน · คิดเป็น ~฿18,400/เดือน</span>
+        <button class="btn sky" id="saveWaste">บันทึกยอดของเหลือ &amp; อัปเดตโมเดล</button>
+      </div>
+      <div class="out" id="wasteOut">ยังไม่บันทึกยอดปลายวันของรอบวันนี้</div>
+    </div>
+  </div>
+
+  <!-- Card 3: Chiang Mai Suppliers -->
+  <div class="card">
+    <div class="row" style="flex-wrap:wrap">
+      <div>
+        <h2>🤝 เครือข่ายวิสาหกิจอาหารเชียงใหม่ (Explainable Reliability Score)</h2>
+        <div class="sub">ทุกคะแนนแสดงเหตุผลชัดเจน ตรวจสอบได้ และยังใช้งานกับซัพพลายเออร์เดิมของโรงแรมควบคู่กันได้ตั้งแต่วันแรก</div>
+      </div>
+      <span class="tag">จังหวัดเชียงใหม่ 100%</span>
+    </div>
+    <div class="table-wrap" style="margin-top:8px">
+      <table>
+        <thead>
+          <tr><th>วิสาหกิจ / ผู้ผลิต</th><th>อำเภอ (เชียงใหม่)</th><th>กำลังผลิต/เดือน</th><th>ส่งตรงเวลา</th><th>เหตุผลคะแนน (Explainable)</th><th>ระยะทาง</th><th>Score</th></tr>
+        </thead>
+        <tbody id="sup"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Card 4: Phase 2 Expansion Upside (Collapsed by default) -->
+  <div class="card">
+    <details>
+      <summary>🚀 Phase 2 Expansion (อนาคตหลังพิสูจน์เฟส 1): รายงาน ESG Scope 3 (ฐาน TGO) &amp; เชื่อมธนาคารพันธมิตร ▾</summary>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
+        <div class="row">
+          <span>ประมาณการคาร์บอน Scope 3 ระดับล็อต (ฐาน Emission Factor อบก./TGO)</span>
+          <b id="co2" style="color:var(--cobalt)">—</b>
+        </div>
+        <div class="bar" style="margin:8px 0"><i id="co2bar"></i></div>
+        <div class="row" style="flex-wrap:wrap">
+          <span class="sub">เปิดใช้ใน Phase 2 เพื่อจัดสรรออเดอร์ซัพพลายเออร์เชียงใหม่ระยะใกล้ (ลดขนส่งข้ามจังหวัด)</span>
+          <label style="font-size:13px;font-weight:600"><input type="checkbox" id="eco" checked> จำลองการจัดซื้อท้องถิ่น</label>
+        </div>
+        <div class="out" id="co2note"></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- SME MOBILE VIEW -->
+<section class="view" id="vSme">
+  <div class="sme-wrap">
+    <div class="sme-top">
+      <div class="row">
+        <div>
+          <div class="sub">บัญชีวิสาหกิจเชียงใหม่ (ใช้ฟรี · ไร้ค่าแรกเข้า)</div>
+          <b>วิสาหกิจชุมชนครัวล้านนา · อ.แม่ริม จ.เชียงใหม่</b>
+        </div>
+        <span class="tag cyan">ตรงเวลา 96%</span>
+      </div>
+    </div>
+
+    <!-- Phase 1: Incoming Draft PO -->
+    <div class="card" style="margin-top:12px">
+      <div class="row">
+        <span class="tag">เฟส 1 · Draft PO ล่วงหน้า 7–14 วัน</span>
+        <span class="sub" id="smePoState">รอยืนยัน</span>
+      </div>
+      <h3 style="margin-top:8px">Lanna Heritage Boutique Hotel (เชียงใหม่)</h3>
+      <div style="font-size:14px" id="smeOrderLine">ขนมคอฟฟี่เบรก &amp; ผลไม้แปรรูป <b>180 กก.</b> · <b>฿43,200</b></div>
+      <div class="sub" style="margin:4px 0 10px" id="smeOrderWhy">ปัจจัยพยากรณ์: ไฮซีซัน + ประชุมสัมมนา (Occ 88% · BEO 2 งาน)</div>
+      <button class="btn" id="accept" style="width:100%">ยืนยันรับออเดอร์ล่วงหน้า</button>
+      <div class="out ok" id="accOut" style="display:none"></div>
+    </div>
+
+    <!-- Phase 1: 1-Minute Delivery Log -->
+    <div class="card">
+      <div class="row">
+        <span class="tag sky">เฟส 1 · บันทึกส่งมอบใน 1 นาที</span>
+        <span class="sub">สะสมคะแนน</span>
+      </div>
+      <h3 style="margin-top:8px">ส่งมอบล็อต #LOT-CNX-08</h3>
+      <select id="lotCheck">
+        <option value="ok">ส่งมอบตรงเวลา · ครบ 100% ตาม Draft PO (อ.แม่ริม → ตัวเมือง 18 กม.)</option>
+        <option value="partial">ส่งมอบบางส่วน 90% · แจ้งล่วงหน้าก่อนกำหนด</option>
+      </select>
+      <button class="btn sky" style="margin-top:9px;width:100%" id="logLot">บันทึกการส่งมอบเข้า Explainable Score</button>
+      <div class="out" id="lotOut">ยังไม่ได้บันทึกการส่งมอบรอบนี้</div>
+    </div>
+
+    <!-- PDPA & Data Ownership -->
+    <div class="card">
+      <div class="row"><span class="tag">PDPA · ข้อมูลเป็นของวิสาหกิจ</span></div>
+      <div class="consent">
+        <span>แชร์สถานะส่งมอบและประวัติตรงเวลาให้โรงแรม<br><span class="sub">สัญญาแพลตฟอร์มห้ามนำข้อมูลต้นทุนไปกดราคา</span></span>
+        <input type="checkbox" id="cHotel" checked>
+      </div>
+      <button class="btn outbtn" style="margin-top:10px;width:100%" id="expBtn">ส่งออกข้อมูลของฉัน (Data Portability — CSV/JSON)</button>
+      <div class="out" id="expOut" style="display:none"></div>
+    </div>
+
+    <!-- Phase 2 Expansion (Collapsed by default) -->
+    <div class="card" style="margin-bottom:0">
+      <details>
+        <summary>🚀 Phase 2 Expansion (อนาคต): เชื่อมธนาคารพันธมิตร &amp; CO₂e ▾</summary>
+        <div class="sub" style="margin-top:8px">ต่อยอดเฉพาะเมื่อวิสาหกิจกดยินยอมแยก (ปิดเป็นค่าเริ่มต้น) · ธนาคารที่มีใบอนุญาตเป็นผู้พิจารณาเงื่อนไขแบบ Rule-based</div>
+        <div class="consent">
+          <span>ยินยอมส่ง PO ที่ยืนยันแล้วให้ธนาคารพันธมิตร<br><span class="sub">ขอความยินยอมแยกต่างหาก (ปิดเป็นค่าเริ่มต้น)</span></span>
+          <input type="checkbox" id="cBank">
+        </div>
+        <div class="out" id="bankOut">ต้องยืนยันรับออเดอร์ และเปิดความยินยอมด้านบนก่อน (ฟีเจอร์ Phase 2)</div>
+        <button class="btn" style="margin-top:8px;width:100%" id="sendBank" disabled>ส่ง PO ให้ธนาคารพันธมิตร (จำลอง Phase 2)</button>
+      </details>
+    </div>
+  </div>
+</section>
+
+<p class="note">ต้นแบบสาธิต Track 1 (Prototype v3) · ตัวเลขทั้งหมดเป็นข้อมูลจำลองเพื่อแสดงการทำงาน ยังไม่ผ่านการทดสอบภาคสนาม</p>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function role(r){
+  $('vEnt').classList.toggle('show', r === 'ent');
+  $('vSme').classList.toggle('show', r === 'sme');
+  $('bEnt').classList.toggle('on', r === 'ent');
+  $('bSme').classList.toggle('on', r === 'sme');
+}
+$('bEnt').onclick = () => role('ent');
+$('bSme').onclick = () => role('sme');
+
+const scenarios = {
+  normal: {
+    label: 'สัปดาห์ปกติ (Occ 68%)',
+    qty: 130,
+    val: 31200,
+    saveMonth: 13500,
+    mape: '10.8%',
+    fc: [120,125,130,135,140,138,142,135,128,125,130,132],
+    ly: [135,140,145,152,155,155,160,152,145,142,148,150],
+    wasteKg: 7.5
+  },
+  high: {
+    label: 'ไฮซีซัน + ประชุมสัมมนา (Occ 88% · BEO 2 งาน)',
+    qty: 180,
+    val: 43200,
+    saveMonth: 18400,
+    mape: '11.4%',
+    fc: [130,138,145,158,170,180,188,176,162,152,168,180],
+    ly: [145,152,160,178,195,205,215,200,182,172,188,204],
+    wasteKg: 6.5
+  },
+  fest: {
+    label: 'วันหยุดยาว/เทศกาล (Occ 94% · BEO 3 งาน)',
+    qty: 220,
+    val: 52800,
+    saveMonth: 23600,
+    mape: '12.1%',
+    fc: [140,150,160,178,195,210,220,208,185,175,200,220],
+    ly: [160,172,185,205,225,245,255,240,210,198,228,252],
+    wasteKg: 5.5
+  }
+};
+
+let activeScen = 'high';
+let poSent = false;
+let accepted = false;
+let currentScore = 96;
+
+function renderChart(fc, ly){
+  const m = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  const X = i => 44 + i * (636 / 11);
+  const Y = v => 182 - (v - 100) * 0.92;
+  const grid = [120,160,200,240].map(v =>
+    `<line x1="36" y1="${Y(v)}" x2="692" y2="${Y(v)}" stroke="#E6EEF7" stroke-width="1"/>` +
+    `<text x="30" y="${Y(v)+4}" font-size="10" text-anchor="end" fill="#6E7C8E">${v}</text>`
+  ).join('');
+  const lyLine = `<polyline fill="none" stroke="#9AA8BA" stroke-dasharray="5" stroke-width="2" points="${ly.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>`;
+  const fcLine = `<polyline fill="none" stroke="#114C81" stroke-width="3.2" points="${fc.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>`;
+  const dots = fc.map((v,i) => {
+    const isPeak = i === 6 || i === 11;
+    const fill = isPeak ? '#5CE1E6' : '#114C81';
+    const stroke = isPeak ? '#114C81' : '#FFFFFF';
+    return `<circle cx="${X(i)}" cy="${Y(v)}" r="${isPeak?5:3.8}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>` +
+           `<text x="${X(i)}" y="200" font-size="11" text-anchor="middle" fill="#5B6777">${m[i]}</text>`;
+  }).join('');
+  $('chart').innerHTML = grid + lyLine + fcLine + dots;
+}
+
+function applyScenario(key){
+  activeScen = key;
+  const s = scenarios[key];
+  document.querySelectorAll('#scenGroup button').forEach(b => b.classList.toggle('active', b.dataset.scen === key));
+  $('kpiMape').textContent = s.mape;
+  $('kpiSave').textContent = '฿' + s.saveMonth.toLocaleString('th-TH');
+  $('poQty').textContent = s.qty + ' กก. / รอบ 14 วัน';
+  $('poVal').textContent = '฿' + s.val.toLocaleString('th-TH');
+  $('poSave').textContent = 'ประหยัด ~฿' + s.saveMonth.toLocaleString('th-TH') + ' / เดือน';
+  $('wasteSlider').value = s.wasteKg;
+  updateWastePreview();
+  renderChart(s.fc, s.ly);
+
+  $('smeOrderLine').innerHTML = `ขนมคอฟฟี่เบรก &amp; ผลไม้แปรรูป <b>${s.qty} กก.</b> · <b>฿${s.val.toLocaleString('th-TH')}</b>`;
+  $('smeOrderWhy').textContent = `ปัจจัยพยากรณ์: ${s.label}`;
+
+  poSent = false;
+  accepted = false;
+  $('approvePo').disabled = false;
+  $('approvePo').textContent = 'ยืนยันส่ง Draft PO ล่วงหน้า 7–14 วัน (Human-in-the-loop)';
+  $('poStatus').style.display = 'none';
+  $('accept').disabled = false;
+  $('accept').textContent = 'ยืนยันรับออเดอร์ล่วงหน้า';
+  $('accOut').style.display = 'none';
+  $('smePoState').textContent = 'รอยืนยัน';
+  esg();
+  updateBank();
+}
+
+document.querySelectorAll('#scenGroup button').forEach(btn => {
+  btn.onclick = () => applyScenario(btn.dataset.scen);
+});
+
+$('approvePo').onclick = () => {
+  const s = scenarios[activeScen];
+  poSent = true;
+  $('approvePo').disabled = true;
+  $('approvePo').textContent = 'อนุมัติส่ง Draft PO แล้ว ✓';
+  $('poStatus').style.display = 'block';
+  $('poStatus').textContent = `เชฟ/ฝ่ายจัดซื้อยืนยันส่ง Draft PO ${s.qty} กก. (฿${s.val.toLocaleString('th-TH')}) ไปยังวิสาหกิจชุมชนครัวล้านนา อ.แม่ริม แล้ว — สลับไปดูแท็บวิสาหกิจด้านบนได้ทันที`;
+  $('smePoState').textContent = 'โรงแรมส่ง PO แล้ว';
+};
+
+function updateWastePreview(){
+  const w = parseFloat($('wasteSlider').value);
+  const pct = Math.max(0, Math.round((1 - w / 14.0) * 100));
+  const dailySave = Math.max(0, Math.round((14.0 - w) * 240));
+  const monthlySave = dailySave * 10 + 400;
+  $('wasteVal').textContent = `${w.toFixed(1)} กก. (-${pct}%)`;
+  $('wastePreview').textContent = `ประหยัดต้นทุนวัตถุดิบเพิ่ม ~฿${dailySave.toLocaleString('th-TH')}/วัน · คิดเป็น ~฿${monthlySave.toLocaleString('th-TH')}/เดือน`;
+  return { w, pct, monthlySave };
+}
+$('wasteSlider').oninput = updateWastePreview;
+$('saveWaste').onclick = () => {
+  const { w, pct, monthlySave } = updateWastePreview();
+  $('kpiSave').textContent = '฿' + monthlySave.toLocaleString('th-TH');
+  $('wasteOut').textContent = `✓ บันทึกของเหลือปลายวัน ${w.toFixed(1)} กก. (ลดลง ${pct}% เทียบค่าเฉลี่ยเดิม 14.0 กก.) — ส่งข้อมูลป้อนกลับโมเดล Holt-Winters เรียบร้อย`;
+};
+
+const sups = [
+  ['วิสาหกิจชุมชนครัวล้านนา', 'อ.แม่ริม', 320, 96, 'ส่งตรงเวลา 12/12 ครั้ง · เอกสารภาษีครบ', '18 กม.'],
+  ['กลุ่มแม่บ้านแปรรูปสันทราย', 'อ.สันทราย', 240, 92, 'ส่งตรงเวลา 11/12 ครั้ง · คุณภาพผ่าน 98%', '14 กม.'],
+  ['เบเกอรี่วิสาหกิจสารภี', 'อ.สารภี', 280, 89, 'ส่งตรงเวลา 8/9 ครั้ง · แพ็กเกจได้มาตรฐาน', '16 กม.'],
+  ['สหกรณ์ผลไม้อบแห้งสันกำแพง', 'อ.สันกำแพง', 190, 82, 'ล่าช้า 1 ครั้งช่วงฝน · กำลังปรับรอบรถ', '22 กม.'],
+  ['กลุ่มอาหารพื้นถิ่นหางดง', 'อ.หางดง', 150, 76, 'ข้อมูลส่งมอบเริ่มต้น (4 รอบ)', '15 กม.']
+];
+function renderSuppliers(){
+  $('sup').innerHTML = sups.map((s, idx) => {
+    const sc = idx === 0 ? currentScore : s[3];
+    return `<tr><td><b>${s[0]}</b></td><td>${s[1]}</td><td>${s[2]} กก.</td><td>${sc}%</td><td class="sub">${s[4]}</td><td>${s[5]}</td><td><span class="score ${sc < 85 ? 'sky' : ''}">${sc}</span></td></tr>`;
+  }).join('');
+}
+renderSuppliers();
+
+// SME Actions
+function updateBank(){
+  const ok = accepted && $('cBank').checked;
+  $('sendBank').disabled = !ok;
+  if(!accepted) $('bankOut').textContent = 'ต้องยืนยันรับออเดอร์ด้านบน และเปิดความยินยอมก่อน (ฟีเจอร์ Phase 2)';
+  else if(!$('cBank').checked) $('bankOut').textContent = 'รับออเดอร์แล้ว · หากต้องการทดลองส่งต่อยอดสินเชื่อ Phase 2 กรุณาเปิดความยินยอมแยก';
+  else $('bankOut').textContent = `พร้อมส่ง PO ที่ยืนยันแล้ว + ประวัติตรงเวลา ${currentScore}% (Rule-based) ให้ธนาคารพันธมิตร`;
+}
+
+$('accept').onclick = () => {
+  const s = scenarios[activeScen];
+  accepted = true;
+  $('accept').disabled = true;
+  $('accept').textContent = 'ยืนยันรับออเดอร์ล่วงหน้าแล้ว ✓';
+  $('smePoState').textContent = 'รับออเดอร์แล้ว';
+  $('accOut').style.display = 'block';
+  $('accOut').textContent = `ยืนยันออเดอร์ ${s.qty} กก. (฿${s.val.toLocaleString('th-TH')}) ส่งมอบใน 7–14 วัน\nไม่มีค่าแรกเข้า · เห็นยอดล่วงหน้าวางแผนวัตถุดิบได้ตรงรอบ`;
+  updateBank();
+};
+
+$('logLot').onclick = () => {
+  const mode = $('lotCheck').value;
+  currentScore = mode === 'ok' ? 97 : 95;
+  renderSuppliers();
+  $('lotOut').textContent = mode === 'ok'
+    ? `✓ บันทึก #LOT-CNX-08 สำเร็จ — ส่งมอบครบ 100% ตรงเวลา (คะแนน Explainable Score อัปเดตเป็น ${currentScore})`
+    : `✓ บันทึก #LOT-CNX-08 (90% + แจ้งล่วงหน้า) — ปรับประวัติเรียบร้อย (คะแนน ${currentScore})`;
+};
+
+$('expBtn').onclick = () => {
+  $('expOut').style.display = 'block';
+  $('expOut').textContent = 'ส่งออกประวัติ PO และการส่งมอบเป็นไฟล์ CSV/JSON (จำลอง) — ข้อมูลเป็นกรรมสิทธิ์ของวิสาหกิจ 100%';
+};
+
+$('cBank').onchange = updateBank;
+$('sendBank').onclick = () => {
+  $('sendBank').disabled = true;
+  $('bankOut').textContent = '✅ ส่ง Verified PO และประวัติส่งมอบ (ตามความยินยอมแยก) ไปยัง Partner Bank API (Phase 2 Simulation)';
+};
+
+function esg(){
+  const qty = scenarios[activeScen].qty;
+  const eco = $('eco').checked;
+  const base = qty * 1.45;
+  const v = eco ? qty * 0.85 : base;
+  $('co2').textContent = `~${v.toFixed(0)} kg CO₂e / รอบ`;
+  $('co2bar').style.width = (v / base * 100) + '%';
+  $('co2note').textContent = eco
+    ? `Phase 2 Upside: จัดซื้อจากวิสาหกิจในจังหวัดเชียงใหม่ช่วยลดคาร์บอนขนส่งประมาณ ~${(base - v).toFixed(0)} kg CO₂e (-${Math.round((1 - v / base) * 100)}%) ตาม Emission Factor อ้างอิง (อบก./TGO)`
+    : 'ไม่ได้เปิดจำลองการจัดสรรตามระยะทางท้องถิ่น';
+}
+$('eco').onchange = esg;
+
+applyScenario('high');
+</script>
+</body>
+</html>
